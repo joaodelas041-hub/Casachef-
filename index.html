@@ -1,140 +1,167 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CasaChef — Tudo para sua cozinha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CasaChef - Sua cozinha completa</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#faf7f2;color:#252525}
-.top{background:#252525;color:white;text-align:center;padding:10px;font-size:13px}
-header{background:white;padding:16px;position:sticky;top:0;z-index:5;border-bottom:1px solid #ddd}
-nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font:bold 28px Georgia;color:#222}.logo span{color:#c45b32}
-.search{flex:1;min-width:200px;padding:12px;border:1px solid #ddd;border-radius:25px}
-.cart{background:#c45b32;color:white;border:0;padding:12px 18px;border-radius:22px;font-weight:bold}
-.hero{max-width:1100px;margin:25px auto;padding:55px 30px;border-radius:22px;background:linear-gradient(110deg,#40261d,#c45b32);color:white}
-.hero h1{font: bold 44px Georgia;margin:15px 0}.hero p{max-width:560px;line-height:1.6}
-.btn{background:white;color:#73341f;border:0;padding:13px 22px;border-radius:25px;font-weight:bold}
-section{max-width:1100px;margin:35px auto;padding:0 15px}
-h2{font: bold 30px Georgia}.cats,.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.cat,.card{background:white;border:1px solid #e5ddd5;border-radius:16px;padding:20px}
-.cat{text-align:center;font-weight:bold;font-size:16px}.cat div{font-size:35px;margin-bottom:8px}
-.card{padding:0;overflow:hidden}.photo{height:170px;background:#f3eee8;display:flex;align-items:center;justify-content:center;font-size:65px;position:relative}
-.info{padding:15px}.tag{position:absolute;top:10px;left:10px;background:#e8f4e9;color:#2e7d32;padding:5px 8px;border-radius:15px;font-size:11px;font-weight:bold}
-.name{font-weight:bold;min-height:40px}.old{text-decoration:line-through;color:#999;font-size:12px}.price{font-size:20px;font-weight:bold;color:#8f3f22;margin:5px 0}
-.buy{width:100%;background:#252525;color:white;border:0;padding:12px;border-radius:9px;font-weight:bold}
-.banner{background:#ede1d4;border-radius:18px;padding:25px;text-align:center}
-footer{background:#252525;color:#aaa;padding:35px 20px;text-align:center;margin-top:50px}
-@media(max-width:700px){.products{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:34px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fffaf4;color:#33251e}
+header{background:#713d27;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{margin:6px 0 0}
+.top{display:flex;gap:10px;padding:14px;align-items:center}
+input{padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px;min-width:0}
+#busca{flex:1}
+button{border:0;border-radius:9px;padding:12px;background:#713d27;color:white;font-size:15px;cursor:pointer}
+#carrinho{white-space:nowrap}
+.banner{background:#f0dfce;padding:28px 18px;text-align:center}
+.banner h2{margin:0 0 8px}
+main{padding:15px}
+h2{color:#713d27}
+.produtos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.produto{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001;padding-bottom:12px}
+.produto img{width:100%;height:145px;object-fit:cover;background:#eee}
+.produto h3{font-size:15px;margin:10px 9px 5px}
+.preco{font-weight:bold;color:#713d27;margin:7px 9px}
+.produto button{margin:5px 9px;width:calc(100% - 18px)}
+#painel{display:none;position:fixed;inset:0;background:#0008;z-index:5}
+#conteudo{background:white;position:absolute;right:0;top:0;height:100%;width:min(390px,92%);padding:18px;overflow:auto}
+.linha{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ddd;padding:12px 0}
+.linha button{padding:6px 10px}
+#fechar{float:right}
+#total{font-size:20px;font-weight:bold;margin:20px 0}
+.vazio{text-align:center;padding:25px}
+footer{text-align:center;padding:25px;color:#765}
+@media(min-width:650px){.produtos{grid-template-columns:repeat(4,minmax(0,1fr))}.produto img{height:180px}}
 </style>
 </head>
 <body>
-
-<div class="top">🚚 FRETE GRÁTIS acima de R$ 199 • 10% OFF com o cupom CASA10</div>
-
 <header>
-<nav>
-<div class="logo">Casa<span>Chef</span></div>
-<input class="search" id="search" placeholder="O que você procura?">
-<button class="cart" onclick="abrirCarrinho()">🛒 Carrinho <span id="qtd">0</span></button>
-</nav>
+<h1>🍳 CasaChef</h1>
+<p>Tudo para deixar sua cozinha especial</p>
 </header>
 
+<div class="top">
+<input id="busca" placeholder="Pesquisar produtos..." oninput="mostrarProdutos()">
+<button id="carrinho" onclick="abrirCarrinho()">🛒 Carrinho (<span id="quantidade">0</span>)</button>
+</div>
+
+<section class="banner">
+<h2>Sua cozinha merece o melhor!</h2>
+<p>Panelas, utensílios e acessórios para o dia a dia.</p>
+</section>
+
 <main>
-<div class="hero">
-<div>CASA CHEF</div>
-<h1>Tudo para cozinhar melhor.</h1>
-<p>Utensílios, panelas, organização, mesa posta e acessórios para deixar sua cozinha ainda melhor.</p>
-<button class="btn" onclick="document.getElementById('produtos').scrollIntoView()">Comprar agora →</button>
-</div>
-
-<section>
-<h2>Compre por categoria</h2>
-<div class="cats">
-<div class="cat">🍳<div>Panelas</div></div>
-<div class="cat">🔪<div>Facas</div></div>
-<div class="cat">🍽️<div>Mesa & servir</div></div>
-<div class="cat">🫙<div>Organização</div></div>
-<div class="cat">🧁<div>Confeitaria</div></div>
-<div class="cat">☕<div>Café & chá</div></div>
-</div>
-</section>
-
-<section id="produtos">
-<h2>Ofertas da semana</h2>
-<div class="products" id="lista"></div>
-</section>
-
-<section>
-<div class="banner">
-<h2>Kit Cozinha Completa</h2>
-<p>Praticidade para montar sua cozinha.</p>
-<button class="buy" onclick="adicionar('Kit Cozinha Completa',399.90,'🍳')">Adicionar kit — R$ 399,90</button>
-</div>
-</section>
+<h2>Nossos produtos</h2>
+<div class="produtos" id="produtos"></div>
 </main>
 
-<footer>
-<div class="logo" style="color:white">Casa<span>Chef</span></div>
-<p>Uma loja completa para quem ama cozinhar.</p>
-<p>© 2026 CasaChef</p>
-</footer>
+<div id="painel" onclick="fecharFora(event)">
+<div id="conteudo">
+<button id="fechar" onclick="fecharCarrinho()">Fechar ✕</button>
+<h2>Meu carrinho</h2>
+<div id="itens"></div>
+<div id="total">Total: R$ 0,00</div>
+<button onclick="finalizar()" style="width:100%">Finalizar compra</button>
+</div>
+</div>
+
+<footer>CasaChef © 2026 - Sua cozinha, nosso carinho.</footer>
 
 <script>
 const produtos=[
-["Jogo de Panelas 5 Peças",349.90,"🍳","OFERTA"],
-["Frigideira Antiaderente 24 cm",89.90,"🥘","-25%"],
-["Faca Chef Inox 8\"",79.90,"🔪","OFERTA"],
-["Kit 6 Potes Herméticos",64.90,"🫙","MAIS VENDIDO"],
-["Tábua de Corte em Bambu",59.90,"🪵","OFERTA"],
-["Kit 3 Assadeiras Antiaderentes",99.90,"🧁","-29%"],
-["Jogo de 12 Talheres Inox",119.90,"🍴","OFERTA"],
-["Kit Café 6 Xícaras",129.90,"☕","NOVO"]
+{id:1,nome:"Jogo de panelas",preco:189.90,img:"https://images.unsplash.com/photo-1584990347449-a2d9cce9d2c7?w=600"},
+{id:2,nome:"Conjunto de colheres",preco:39.90,img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600"},
+{id:3,nome:"Frigideira antiaderente",preco:59.90,img:"https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=600"},
+{id:4,nome:"Utensílios de cozinha",preco:49.90,img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600"},
+{id:5,nome:"Panela com tampa",preco:79.90,img:"https://images.unsplash.com/photo-1584990347449-a2d9cce9d2c7?w=600"},
+{id:6,nome:"Acessórios para cozinha",preco:34.90,img:"https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=600"}
 ];
 
-let carrinho=[];
+let carrinho=JSON.parse(localStorage.getItem("casachef-carrinho")||"[]");
 
 function dinheiro(v){
-return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 
-function mostrar(){
-let q=(document.getElementById("search").value||"").toLowerCase();
-let lista=document.getElementById("lista");
-lista.innerHTML="";
-produtos.filter(p=>p[0].toLowerCase().includes(q)).forEach((p,i)=>{
-lista.innerHTML+=`
-<div class="card">
-<div class="photo"><span class="tag">${p[3]}</span>${p[2]}</div>
-<div class="info">
-<div class="name">${p[0]}</div>
-<div class="old">${dinheiro(p[1]+20)}</div>
-<div class="price">${dinheiro(p[1])}</div>
-<button class="buy" onclick="adicionar('${p[0]}',${p[1]},'${p[2]}')">Adicionar ao carrinho</button>
-</div>
-</div>`;
-});
+function mostrarProdutos(){
+ const busca=document.getElementById("busca").value.toLowerCase();
+ const lista=produtos.filter(p=>p.nome.toLowerCase().includes(busca));
+ document.getElementById("produtos").innerHTML=lista.map(p=>`
+ <article class="produto">
+ <img src="${p.img}" alt="${p.nome}" onerror="this.style.display='none'">
+ <h3>${p.nome}</h3>
+ <div class="preco">${dinheiro(p.preco)}</div>
+ <button onclick="adicionar(${p.id})">Adicionar ao carrinho</button>
+ </article>`).join("")||"<p>Nenhum produto encontrado.</p>";
 }
 
-function adicionar(nome,preco,emoji){
-carrinho.push({nome,preco,emoji});
-document.getElementById("qtd").textContent=carrinho.length;
-alert("Produto adicionado ao carrinho!");
+function salvar(){
+ localStorage.setItem("casachef-carrinho",JSON.stringify(carrinho));
+ document.getElementById("quantidade").textContent=carrinho.reduce((s,i)=>s+i.q,0);
+}
+
+function adicionar(id){
+ const item=carrinho.find(i=>i.id===id);
+ if(item)item.q++;
+ else carrinho.push({id:id,q:1});
+ salvar();
+ alert("Produto adicionado ao carrinho!");
 }
 
 function abrirCarrinho(){
-if(carrinho.length===0){
-alert("Seu carrinho está vazio.");
-return;
-}
-let total=carrinho.reduce((s,p)=>s+p.preco,0);
-let itens=carrinho.map(p=>p.emoji+" "+p.nome+" — "+dinheiro(p.preco)).join("\n");
-alert("SEU CARRINHO\n\n"+itens+"\n\nTOTAL: "+dinheiro(total)+"\n\nCheckout demonstrativo.");
+ document.getElementById("painel").style.display="block";
+ mostrarCarrinho();
 }
 
-document.getElementById("search").addEventListener("input",mostrar);
-mostrar();
+function fecharCarrinho(){
+ document.getElementById("painel").style.display="none";
+}
+
+function fecharFora(e){
+ if(e.target.id==="painel")fecharCarrinho();
+}
+
+function mostrarCarrinho(){
+ const area=document.getElementById("itens");
+ if(!carrinho.length){
+ area.innerHTML='<div class="vazio">Seu carrinho está vazio.</div>';
+ }else{
+ area.innerHTML=carrinho.map(i=>{
+ const p=produtos.find(x=>x.id===i.id);
+ return `<div class="linha">
+ <div>${p.nome}<br>${dinheiro(p.preco)} × ${i.q}</div>
+ <div>
+ <button onclick="mudar(${i.id},1)">+</button>
+ <button onclick="mudar(${i.id},-1)">−</button>
+ </div>
+ </div>`;
+ }).join("");
+ }
+ const total=carrinho.reduce((s,i)=>s+produtos.find(p=>p.id===i.id).preco*i.q,0);
+ document.getElementById("total").textContent="Total: "+dinheiro(total);
+}
+
+function mudar(id,valor){
+ const item=carrinho.find(i=>i.id===id);
+ if(item)item.q+=valor;
+ carrinho=carrinho.filter(i=>i.q>0);
+ salvar();
+ mostrarCarrinho();
+}
+
+function finalizar(){
+ if(!carrinho.length){
+ alert("Seu carrinho está vazio.");
+ return;
+ }
+ alert("Esta é uma demonstração. O pagamento online ainda precisa ser configurado.");
+}
+
+mostrarProdutos();
+salvar();
 </script>
-
 </body>
 </html>
