@@ -4,162 +4,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CasaChef | Sua cozinha completa</title>
+<title>CasaChef - Tudo para sua cozinha</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fffaf5;color:#30251f}
-header{background:#542b20;color:white;padding:20px 15px;text-align:center}
-header h1{margin:0;font-size:30px;letter-spacing:1px}
-header p{margin:7px 0 0;color:#f5d9c8}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:13px;background:#fff}
-nav button,.filter{border:0;background:#f1e5dc;padding:10px 14px;border-radius:20px;cursor:pointer;color:#542b20}
-.hero{margin:15px;padding:28px 20px;border-radius:16px;background:linear-gradient(120deg,#713b2c,#b8754d);color:white}
-.hero h2{font-size:25px;margin:0 0 8px}
+body{margin:0;background:#fffaf5;color:#30251f;font-family:Arial,sans-serif}
+header{background:#542d22;color:white;text-align:center;padding:22px 12px}
+header h1{font-size:32px;margin:0}
+header p{margin:7px 0 0}
+.top{background:#fff;padding:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+input,select{padding:12px;border:1px solid #dfcfc3;border-radius:9px;background:white}
+#search{width:min(440px,100%)}
+.hero{margin:15px;padding:30px 20px;border-radius:15px;color:white;background:linear-gradient(120deg,#542d22,#b47750)}
+.hero h2{margin:0 0 8px;font-size:25px}
 .hero p{margin:0}
-.tools{padding:0 15px;display:flex;gap:8px;flex-wrap:wrap}
-input,select{padding:12px;border:1px solid #ddc9bb;border-radius:9px;background:white;font-size:14px}
-#search{flex:1;min-width:170px}
-h2.section{padding:0 15px;color:#542b20}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px}
-.product{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 9px #00000012;padding-bottom:12px}
-.product img{width:100%;height:145px;object-fit:cover;background:#eee}
-.product h3{font-size:15px;margin:10px 10px 5px}
-.product p{font-size:12px;color:#76675f;margin:5px 10px}
-.price{font-size:18px;color:#8b452e;font-weight:bold;margin:8px 10px}
-.product select{width:calc(100% - 20px);margin:4px 10px}
-.product button,.checkout,.cartbtn{border:0;background:#713b2c;color:white;padding:11px;border-radius:9px;cursor:pointer;font-weight:bold}
-.product button{width:calc(100% - 20px);margin:7px 10px 0}
-.cartbtn{position:fixed;right:15px;bottom:15px;z-index:5;box-shadow:0 3px 12px #0005}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:12px}
+.categories button{white-space:nowrap;border:0;border-radius:20px;padding:11px 15px;background:#eadbd0;color:#542d22;cursor:pointer}
+.categories button.active{background:#542d22;color:white}
+h2.heading{padding:0 15px;color:#542d22}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 2px 9px #00000012;padding-bottom:12px}
+.photo{height:145px;background:#f0e7df;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .emoji{font-size:55px}
+.card h3{font-size:15px;margin:10px}
+.card .desc{font-size:12px;color:#76675f;margin:0 10px}
+.price{font-size:18px;font-weight:bold;color:#87452e;margin:9px 10px}
+.card select{display:block;width:calc(100% - 20px);margin:6px 10px}
+.card button{width:calc(100% - 20px);margin:5px 10px 0;padding:11px;border:0;border-radius:8px;background:#713b2c;color:white;font-weight:bold}
+.cart-button{position:fixed;right:15px;bottom:15px;z-index:5;border:0;border-radius:25px;background:#542d22;color:white;padding:15px 19px;font-weight:bold;box-shadow:0 3px 12px #0005}
 #cart{display:none;position:fixed;inset:0;background:#0008;z-index:10;justify-content:flex-end}
-.cartpanel{background:#fffaf5;width:min(390px,92%);height:100%;padding:18px;overflow:auto}
-.carthead{display:flex;justify-content:space-between;align-items:center}
-.carthead button{border:0;background:none;font-size:25px}
-.cartitem{border-bottom:1px solid #e4d5ca;padding:12px 0;font-size:14px}
-.cartitem button{margin:5px;border:0;border-radius:5px;padding:5px 9px}
-.total{font-size:20px;font-weight:bold;margin:18px 0}
-.checkout{width:100%;font-size:16px}
-footer{text-align:center;background:#542b20;color:white;padding:25px;margin-top:20px}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.product img{height:190px}}
-@media(min-width:950px){.products{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1200px;margin:auto}}
+.panel{background:#fffaf5;width:min(410px,94%);height:100%;overflow:auto;padding:18px}
+.cart-head{display:flex;justify-content:space-between;align-items:center}
+.cart-head button{border:0;background:none;font-size:25px}
+.item{border-bottom:1px solid #e3d5ca;padding:13px 0;font-size:14px}
+.item button{padding:6px 10px;border:0;border-radius:6px;margin:5px 3px}
+.total{font-size:21px;font-weight:bold;margin:18px 0}
+.finish{width:100%;padding:14px;background:#713b2c;color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold}
+footer{margin-top:25px;background:#542d22;color:white;text-align:center;padding:25px}
+small{color:#8a786d}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px;margin:auto}.photo{height:185px}}
+@media(min-width:950px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header>
 <h1>🍳 CasaChef</h1>
-<p>Tudo para deixar sua cozinha especial</p>
+<p>Tudo para sua cozinha em um só lugar!</p>
 </header>
 
-<nav>
-<button onclick="filter('Todos')">Todos</button>
-<button onclick="filter('Panelas')">Panelas</button>
-<button onclick="filter('Eletrodomésticos')">Eletrodomésticos</button>
-<button onclick="filter('Utensílios')">Utensílios</button>
-<button onclick="filter('Mesa')">Mesa e cozinha</button>
-</nav>
-
-<section class="hero">
-<h2>Sua cozinha merece o melhor!</h2>
-<p>Qualidade, praticidade e carinho em cada detalhe.</p>
-</section>
-
-<div class="tools">
-<input id="search" placeholder="🔎 Buscar produto..." oninput="render()">
-<select id="sort" onchange="render()">
+<div class="top">
+<input id="search" placeholder="🔎 O que você procura?" oninput="render()">
+<select id="order" onchange="render()">
 <option value="">Ordenar produtos</option>
 <option value="low">Menor preço</option>
 <option value="high">Maior preço</option>
 </select>
 </div>
 
-<h2 class="section">Nossos produtos</h2>
+<section class="hero">
+<h2>Sua cozinha merece esse carinho!</h2>
+<p>Praticidade, beleza e qualidade para todos os momentos.</p>
+</section>
+
+<div class="categories" id="categories"></div>
+
+<h2 class="heading" id="sectionTitle">Todos os produtos</h2>
 <div class="products" id="products"></div>
 
-<button class="cartbtn" onclick="openCart()">🛒 Carrinho (<span id="count">0</span>)</button>
+<button class="cart-button" onclick="openCart()">🛒 Carrinho (<span id="count">0</span>)</button>
 
 <div id="cart">
-<div class="cartpanel">
-<div class="carthead">
-<h2>🛒 Meu carrinho</h2>
+<div class="panel">
+<div class="cart-head">
+<h2>Meu carrinho 🛒</h2>
 <button onclick="closeCart()">✕</button>
 </div>
-<div id="cartitems"></div>
+<div id="cartItems"></div>
 <div class="total" id="total">Total: R$ 0,00</div>
-<button class="checkout" onclick="checkout()">Finalizar pedido</button>
-<p style="font-size:12px;color:#76675f">Nesta etapa, a finalização é demonstrativa. Pagamento e envio de pedidos serão integrados depois.</p>
+<button class="finish" onclick="finishOrder()">Finalizar pedido</button>
+<p><small>Versão demonstrativa: pagamento e envio real de pedidos ainda serão integrados.</small></p>
 </div>
 </div>
 
 <footer>
-<h3>CasaChef 🍳</h3>
-<p>Sua cozinha completa começa aqui!</p>
-<p>Obrigado por comprar com a gente ❤️</p>
+<h2>CasaChef 🍳</h2>
+<p>Tudo para deixar sua cozinha completa!</p>
+<p>Obrigado pela visita ❤️</p>
 </footer>
 
 <script>
-const products=[
-{id:1,name:"Jogo de panelas",cat:"Panelas",price:189.90,img:"https://images.unsplash.com/photo-1584990347449-a9b3f7d8b1a5",options:["Preto","Vermelho","Rose","Grafite"],sizes:["5 peças","7 peças","10 peças"]},
-{id:2,name:"Panela de pressão",cat:"Panelas",price:119.90,img:"https://images.unsplash.com/photo-1556911220-bff31c812dba",options:["Prata","Preto","Vermelho"],sizes:["4 litros","6 litros","7 litros"]},
-{id:3,name:"Frigideira antiaderente",cat:"Panelas",price:59.90,img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f",options:["Preta","Vermelha","Rose"],sizes:["20 cm","24 cm","28 cm"]},
-{id:4,name:"Batedeira",cat:"Eletrodomésticos",price:149.90,img:"https://images.unsplash.com/photo-1578643463396-0997cb5328c1",options:["Branca","Preta","Vermelha","Rosa"],sizes:["Básica","Planetária"]},
-{id:5,name:"Liquidificador",cat:"Eletrodomésticos",price:129.90,img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b",options:["Preto","Branco","Vermelho"],sizes:["1,5 litro","2 litros","3 litros"]},
-{id:6,name:"Torradeira",cat:"Eletrodomésticos",price:99.90,img:"https://images.unsplash.com/photo-1585238342024-78d387f4a707",options:["Preta","Branca","Vermelha"],sizes:["2 fatias","4 fatias"]},
-{id:7,name:"Jogo de facas",cat:"Utensílios",price:79.90,img:"https://images.unsplash.com/photo-1593618998160-e34014e67546",options:["Cabo preto","Cabo madeira","Cabo vermelho"],sizes:["3 peças","5 peças","8 peças"]},
-{id:8,name:"Kit de colheres",cat:"Utensílios",price:39.90,img:"https://images.unsplash.com/photo-1583847268964-b28dc8f51f92",options:["Inox","Preto","Rose"],sizes:["5 peças","7 peças","10 peças"]},
-{id:9,name:"Espátulas de cozinha",cat:"Utensílios",price:34.90,img:"https://images.unsplash.com/photo-1556911220-bff31c812dba",options:["Preto","Colorido","Madeira"],sizes:["3 peças","5 peças","7 peças"]},
-{id:10,name:"Jogo de copos",cat:"Mesa",price:49.90,img:"https://images.unsplash.com/photo-1513558161293-cdaf765edfd4",options:["Transparente","Colorido","Âmbar"],sizes:["6 unidades","12 unidades"]},
-{id:11,name:"Pratos de jantar",cat:"Mesa",price:89.90,img:"https://images.unsplash.com/photo-1610701596007-11502861dcfa",options:["Branco","Preto","Decorado"],sizes:["6 peças","12 peças"]},
-{id:12,name:"Potes organizadores",cat:"Mesa",price:54.90,img:"https://images.unsplash.com/photo-1583947215259-38e31be8751f",options:["Transparente","Colorido"],sizes:["3 peças","5 peças","10 peças"]}
+const categories=[
+"Todos","Panelas","Potes e organização","Facas e talheres",
+"Utensílios","Mesa posta","Eletrodomésticos",
+"Formas e confeitaria","Churrasco","Garrafas e térmicos",
+"Limpeza","Servir"
 ];
 
+const products=[
+[1,"Jogo de panelas","Panelas",189.90,"🍲","panelas cozinha","Preto|Vermelho|Inox","5 peças|7 peças|10 peças"],
+[2,"Panela de pressão","Panelas",119.90,"🍲","pressure cooker kitchen","Prata|Preta","4 litros|6 litros|7 litros"],
+[3,"Frigideira antiaderente","Panelas",59.90,"🍳","frying pan kitchen","Preta|Vermelha|Rose","20 cm|24 cm|28 cm"],
+[4,"Caçarola com tampa","Panelas",89.90,"🍲","casserole pot kitchen","Vermelha|Preta|Inox","20 cm|24 cm|28 cm"],
+[5,"Leiteira","Panelas",39.90,"🥛","milk pan kitchen","Inox|Preta","12 cm|14 cm|16 cm"],
+[6,"Caldeirão","Panelas",109.90,"🍲","large cooking pot","Inox|Alumínio","5 litros|8 litros|12 litros"],
+[7,"Potes com tampa","Potes e organização",49.90,"🫙","food storage containers kitchen","Transparente|Colorido","3 peças|5 peças|10 peças"],
+[8,"Potes herméticos","Potes e organização",69.90,"🫙","airtight glass food jars","Transparente|Colorido","3 peças|5 peças|8 peças"],
+[9,"Organizador de gaveta","Potes e organização",34.90,"🗃️","kitchen drawer organizer","Branco|Cinza|Preto","Pequeno|Médio|Grande"],
+[10,"Porta-talheres","Potes e organização",29.90,"🥄","cutlery organizer kitchen","Branco|Preto|Inox","Pequeno|Grande"],
+[11,"Fruteira","Potes e organização",59.90,"🍎","fruit basket kitchen","Preta|Branca|Inox","Pequena|Grande"],
+[12,"Jogo de facas","Facas e talheres",79.90,"🔪","kitchen knife set","Cabo preto|Madeira","3 peças|5 peças|8 peças"],
+[13,"Faqueiro","Facas e talheres",99.90,"🍴","stainless steel cutlery set","Inox|Dourado","16 peças|24 peças|42 peças"],
+[14,"Colheres de mesa","Facas e talheres",39.90,"🥄","stainless steel spoons","Inox|Dourado","6 peças|12 peças"],
+[15,"Conjunto de garfos","Facas e talheres",39.90,"🍴","stainless steel forks","Inox|Dourado","6 peças|12 peças"],
+[16,"Espátulas de cozinha","Utensílios",34.90,"🥄","kitchen spatula utensils","Preto|Colorido|Madeira","3 peças|5 peças|7 peças"],
+[17,"Concha e escumadeira","Utensílios",29.90,"🥄","ladle skimmer kitchen utensils","Inox|Preto","2 peças|4 peças"],
+[18,"Ralador","Utensílios",24.90,"🧀","stainless steel kitchen grater","Inox|Preto","Pequeno|Grande"],
+[19,"Tábua de corte","Utensílios",32.90,"🔪","wooden kitchen cutting board","Madeira|Plástico","Pequena|Média|Grande"],
+[20,"Escorredor de louça","Utensílios",59.90,"🍽️","dish drying rack kitchen","Preto|Inox|Branco","Pequeno|Grande"],
+[21,"Jogo de copos","Mesa posta",49.90,"🥛","drinking glasses set","Transparente|Colorido","6 unidades|12 unidades"],
+[22,"Jogo de pratos","Mesa posta",89.90,"🍽️","ceramic dinner plates set","Branco|Preto|Decorado","6 peças|12 peças"],
+[23,"Xícaras com pires","Mesa posta",59.90,"☕","coffee cups saucers set","Branco|Colorido","4 peças|6 peças"],
+[24,"Tigelas e bowls","Mesa posta",39.90,"🥣","ceramic bowls kitchen","Branco|Colorido","3 peças|6 peças"],
+[25,"Travessa para servir","Servir",44.90,"🍽️","serving platter dish","Branca|Transparente","Pequena|Grande"],
+[26,"Bandeja","Servir",39.90,"🍽️","serving tray kitchen","Madeira|Inox|Preta","Pequena|Grande"],
+[27,"Liquidificador","Eletrodomésticos",129.90,"🥤","kitchen blender appliance","Preto|Branco|Vermelho","1,5 litro|2 litros|3 litros"],
+[28,"Batedeira","Eletrodomésticos",149.90,"🎂","electric kitchen mixer appliance","Branca|Preta|Vermelha","Básica|Planetária"],
+[29,"Torradeira","Eletrodomésticos",99.90,"🍞","electric bread toaster appliance","Preta|Branca|Vermelha","2 fatias|4 fatias"],
+[30,"Cafeteira elétrica","Eletrodomésticos",119.90,"☕","electric coffee maker appliance","Preta|Inox|Vermelha","15 xícaras|30 xícaras"],
+[31,"Air fryer","Eletrodomésticos",299.90,"🍟","air fryer kitchen appliance","Preta|Inox","4 litros|5 litros|6 litros"],
+[32,"Chaleira elétrica","Eletrodomésticos",89.90,"🫖","electric kettle appliance","Preta|Inox|Branca","1,7 litro|2 litros"],
+[33,"Forma para bolo","Formas e confeitaria",29.90,"🍰","round cake baking pan","Alumínio|Preta","20 cm|24 cm|28 cm"],
+[34,"Assadeira retangular","Formas e confeitaria",39.90,"🥧","rectangular baking tray","Alumínio|Antiaderente","Pequena|Média|Grande"],
+[35,"Kit confeitaria","Formas e confeitaria",54.90,"🧁","baking pastry decorating kit","Colorido|Inox","5 peças|10 peças"],
+[36,"Churrasqueira portátil","Churrasco",149.90,"🔥","portable barbecue grill","Preta|Inox","Pequena|Grande"],
+[37,"Espetos para churrasco","Churrasco",34.90,"🍢","barbecue skewers set","Inox|Madeira","4 peças|6 peças"],
+[38,"Garrafa térmica","Garrafas e térmicos",59.90,"🧉","stainless steel thermal bottle","Preta|Inox|Vermelha","500 ml|750 ml|1 litro"],
+[39,"Bule térmico","Garrafas e térmicos",69.90,"☕","thermal coffee flask jug","Preto|Branco|Vermelho","750 ml|1 litro"],
+[40,"Lixeira de cozinha","Limpeza",49.90,"🗑️","kitchen waste bin","Inox|Preta|Branca","5 litros|12 litros"],
+[41,"Kit limpeza","Limpeza",29.90,"🧽","kitchen cleaning accessories","Colorido|Branco","3 peças|5 peças"]
+].map(p=>({
+id:p[0],name:p[1],cat:p[2],price:p[3],emoji:p[4],
+photo:p[5],colors:p[6].split("|"),sizes:p[7].split("|")
+}));
+
 let category="Todos";
-let cart=JSON.parse(localStorage.getItem("casachef_cart_v3")||"[]");
+let cart=JSON.parse(localStorage.getItem("casachef_cart_v4")||"[]");
 
 function money(n){
 return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 
-function render(){
-let term=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>(category==="Todos"||p.cat===category)&&p.name.toLowerCase().includes(term));
-let sort=document.getElementById("sort").value;
-if(sort==="low")list.sort((a,b)=>a.price-b.price);
-if(sort==="high")list.sort((a,b)=>b.price-a.price);
-
-document.getElementById("products").innerHTML=list.map(p=>`
-<div class="product">
-<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
-<h3>${p.name}</h3>
-<p>${p.cat}</p>
-<div class="price">${money(p.price)}</div>
-<select id="color-${p.id}" aria-label="Escolha a cor">
-${p.options.map(x=>`<option>${x}</option>`).join("")}
-</select>
-<select id="size-${p.id}" aria-label="Escolha o tamanho ou modelo">
-${p.sizes.map(x=>`<option>${x}</option>`).join("")}
-</select>
-<button onclick="add(${p.id})">Adicionar ao carrinho</button>
-</div>`).join("");
+function drawCategories(){
+document.getElementById("categories").innerHTML=categories.map(c=>
+`<button class="${c===category?"active":""}" onclick="setCategory('${c}')">${c}</button>`
+).join("");
 }
 
-function filter(c){
+function setCategory(c){
 category=c;
+drawCategories();
+document.getElementById("sectionTitle").textContent=c==="Todos"?"Todos os produtos":c;
 render();
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
+function render(){
+let term=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>
+(category==="Todos"||p.cat===category)&&
+(p.name.toLowerCase().includes(term)||p.cat.toLowerCase().includes(term))
+);
+let order=document.getElementById("order").value;
+if(order==="low")list.sort((a,b)=>a.price-b.price);
+if(order==="high")list.sort((a,b)=>b.price-a.price);
+
+document.getElementById("products").innerHTML=list.map(p=>`
+<article class="card">
+<div class="photo">
+<img src="https://loremflickr.com/640/480/${encodeURIComponent(p.photo)}"
+alt="${p.name}" loading="lazy"
+onerror="this.outerHTML='<span class=&quot;emoji&quot;>${p.emoji}</span>'">
+</div>
+<h3>${p.name}</h3>
+<p class="desc">${p.cat}</p>
+<div class="price">${money(p.price)}</div>
+<select id="color${p.id}" aria-label="Escolha a cor">
+${p.colors.map(c=>`<option>${c}</option>`).join("")}
+</select>
+<select id="size${p.id}" aria-label="Escolha o tamanho">
+${p.sizes.map(s=>`<option>${s}</option>`).join("")}
+</select>
+<button onclick="add(${p.id})">Adicionar ao carrinho</button>
+</article>`).join("")||"<p>Nenhum produto encontrado.</p>";
+}
+
 function add(id){
 let p=products.find(x=>x.id===id);
-let color=document.getElementById("color-"+id).value;
-let size=document.getElementById("size-"+id).value;
-let found=cart.find(x=>x.id===id&&x.color===color&&x.size===size);
-if(found)found.qty++;
-else cart.push({id:p.id,name:p.name,price:p.price,color,size,qty:1});
+let color=document.getElementById("color"+id).value;
+let size=document.getElementById("size"+id).value;
+let old=cart.find(x=>x.id===id&&x.color===color&&x.size===size);
+if(old)old.qty++;
+else cart.push({id,name:p.name,price:p.price,color,size,qty:1});
 save();
-alert("Produto adicionado ao carrinho! ❤️");
+alert("Produto adicionado ao carrinho ❤️");
 }
 
 function save(){
-localStorage.setItem("casachef_cart_v3",JSON.stringify(cart));
+localStorage.setItem("casachef_cart_v4",JSON.stringify(cart));
 document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
 }
 
@@ -173,27 +224,24 @@ document.getElementById("cart").style.display="none";
 }
 
 function showCart(){
-let box=document.getElementById("cartitems");
-if(!cart.length){
-box.innerHTML="<p>Seu carrinho está vazio.</p>";
-}else{
-box.innerHTML=cart.map((x,i)=>`
-<div class="cartitem">
+let box=document.getElementById("cartItems");
+if(!cart.length)box.innerHTML="<p>Seu carrinho está vazio.</p>";
+else box.innerHTML=cart.map((x,i)=>`
+<div class="item">
 <strong>${x.name}</strong><br>
-Cor/modelo: ${x.color}<br>
-Tamanho: ${x.size}<br>
+Cor: ${x.color}<br>
+Tamanho/modelo: ${x.size}<br>
 ${money(x.price)}<br>
-<button onclick="changeQty(${i},-1)">−</button>
+<button onclick="quantity(${i},-1)">−</button>
 ${x.qty}
-<button onclick="changeQty(${i},1)">+</button>
+<button onclick="quantity(${i},1)">+</button>
 <button onclick="removeItem(${i})">Remover</button>
 </div>`).join("");
-}
 let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
 document.getElementById("total").textContent="Total: "+money(total);
 }
 
-function changeQty(i,n){
+function quantity(i,n){
 cart[i].qty+=n;
 if(cart[i].qty<=0)cart.splice(i,1);
 save();showCart();
@@ -204,13 +252,17 @@ cart.splice(i,1);
 save();showCart();
 }
 
-function checkout(){
+function finishOrder(){
 if(!cart.length){alert("Seu carrinho está vazio.");return;}
-let lines=cart.map(x=>`${x.name} - ${x.color} - ${x.size} - Quantidade: ${x.qty} - ${money(x.price*x.qty)}`);
+let summary=cart.map(x=>
+`${x.name} / ${x.color} / ${x.size} / Quantidade: ${x.qty}`
+).join("\n");
 let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-alert("Resumo do pedido:\n\n"+lines.join("\n")+"\n\nTotal: "+money(total)+"\n\nEsta é uma demonstração. O envio real do pedido será configurado depois.");
+alert("RESUMO DO PEDIDO\n\n"+summary+"\n\nTotal: "+money(total)+
+"\n\nEsta versão ainda não envia pedidos nem recebe pagamentos.");
 }
 
+drawCategories();
 render();
 save();
 </script>
